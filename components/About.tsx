@@ -2,7 +2,10 @@ import Image from "next/image";
 
 export default function About() {
   return (
-    <section className="bg-white py-24">
+   <section
+  id="about"
+  className="bg-white py-24"
+>
       <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-16 px-8 lg:grid-cols-2">
 
         <div>

@@ -1,9 +1,21 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
+import { Menu, X } from "lucide-react";
+import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useState } from "react";
 
+const links = [
+  { title: "Anasayfa", href: "/" },
+  { title: "Kurumsal", href: "#about" },
+  { title: "Hizmetler", href: "#services" },
+  { title: "Projeler", href: "#projects" },
+  { title: "Referanslar", href: "#references" },
+];
+
 export default function Navbar() {
+  const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
@@ -13,74 +25,105 @@ export default function Navbar() {
 
     window.addEventListener("scroll", handleScroll);
 
-    return () => window.removeEventListener("scroll", handleScroll);
+    return () =>
+      window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  useEffect(() => {
+    document.body.style.overflow = open ? "hidden" : "auto";
+
+    return () => {
+      document.body.style.overflow = "auto";
+    };
+  }, [open]);
+
   return (
-    <header
-      className={`fixed left-0 top-0 z-50 w-full transition-all duration-500 ${
-        scrolled
-          ? "bg-slate-950/95 shadow-2xl backdrop-blur-xl border-b border-white/10"
-          : "bg-transparent"
-      }`}
-    >
-      <div
-        className={`mx-auto flex max-w-7xl items-center justify-between px-8 transition-all duration-500 ${
-          scrolled ? "h-20" : "h-24"
+    <>
+      <header
+        className={`fixed left-0 top-0 z-50 w-full transition-all duration-500 ${
+          scrolled
+            ? "border-b border-white/10 bg-slate-950/90 backdrop-blur-xl shadow-2xl"
+            : "bg-transparent"
         }`}
       >
-        {/* Logo */}
-        <a href="/" className="group">
-          <Image
-            src="/logos/teg-logo-beyaz.png"
-            alt="TEG Yapı"
-            width={190}
-            height={50}
-            priority
-            className="h-16 w-auto transition duration-300 group-hover:scale-105"
-          />
-        </a>
+        <div className="mx-auto flex h-24 max-w-7xl items-center justify-between px-8">
+          <Link href="/">
+            <Image
+              src="/logos/teg-logo-beyaz.png"
+              alt="TEG Yapı"
+              width={180}
+              height={60}
+              priority
+              className="h-16 w-auto"
+            />
+          </Link>
 
-        {/* Menü */}
-        <nav className="hidden items-center gap-10 md:flex">
+          {/* Desktop */}
 
-          <a
-            href="#"
-            className="relative text-sm font-semibold text-white transition hover:text-orange-400 after:absolute after:-bottom-2 after:left-0 after:h-[2px] after:w-0 after:bg-orange-500 after:transition-all hover:after:w-full"
+          <nav className="hidden items-center gap-10 md:flex">
+            {links.map((link) => (
+              <Link
+                key={link.title}
+                href={link.href}
+                className="relative font-medium text-white transition hover:text-orange-400 after:absolute after:-bottom-2 after:left-0 after:h-[2px] after:w-0 after:bg-orange-500 after:transition-all hover:after:w-full"
+              >
+                {link.title}
+              </Link>
+            ))}
+
+            <Link
+              href="#contact"
+              className="rounded-xl bg-orange-500 px-6 py-3 font-semibold transition hover:bg-orange-600"
+            >
+              Teklif Al
+            </Link>
+          </nav>
+
+          {/* Mobile Button */}
+
+          <button
+            onClick={() => setOpen(!open)}
+            className="text-white md:hidden"
           >
-            Anasayfa
-          </a>
+            {open ? <X size={34} /> : <Menu size={34} />}
+          </button>
+        </div>
+      </header>
 
-          <a
-            href="#about"
-            className="relative text-sm font-semibold text-white transition hover:text-orange-400 after:absolute after:-bottom-2 after:left-0 after:h-[2px] after:w-0 after:bg-orange-500 after:transition-all hover:after:w-full"
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            initial={{ opacity: 0, x: "100%" }}
+            animate={{ opacity: 1, x: 0 }}
+            exit={{ opacity: 0, x: "100%" }}
+            transition={{ duration: 0.35 }}
+            className="fixed inset-0 z-40 flex flex-col bg-slate-950 pt-32"
           >
-            Kurumsal
-          </a>
+            <div className="flex flex-col px-10">
 
-          <a
-            href="#projects"
-            className="relative text-sm font-semibold text-white transition hover:text-orange-400 after:absolute after:-bottom-2 after:left-0 after:h-[2px] after:w-0 after:bg-orange-500 after:transition-all hover:after:w-full"
-          >
-            Projeler
-          </a>
+              {links.map((link) => (
+                <Link
+                  key={link.title}
+                  href={link.href}
+                  onClick={() => setOpen(false)}
+                  className="border-b border-slate-800 py-6 text-3xl font-bold text-white transition hover:text-orange-500"
+                >
+                  {link.title}
+                </Link>
+              ))}
 
-          <a
-            href="#references"
-            className="relative text-sm font-semibold text-white transition hover:text-orange-400 after:absolute after:-bottom-2 after:left-0 after:h-[2px] after:w-0 after:bg-orange-500 after:transition-all hover:after:w-full"
-          >
-            Referanslar
-          </a>
+              <Link
+                href="#contact"
+                onClick={() => setOpen(false)}
+                className="mt-12 rounded-xl bg-orange-500 py-5 text-center text-xl font-bold text-white"
+              >
+                Teklif Al
+              </Link>
 
-          <a
-            href="#contact"
-            className="rounded-lg bg-orange-500 px-6 py-3 text-sm font-semibold text-white transition duration-300 hover:-translate-y-1 hover:bg-orange-600 hover:shadow-xl"
-          >
-            Teklif Al
-          </a>
-
-        </nav>
-      </div>
-    </header>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </>
   );
 }
