@@ -1,6 +1,12 @@
 import { notFound } from "next/navigation";
 import Image from "next/image";
-import { MapPin, Calendar, Building2, Hammer } from "lucide-react";
+import {
+  Calendar,
+  Building2,
+  MapPin,
+  Hammer,
+} from "lucide-react";
+
 import { projects } from "@/data/projects";
 
 type Props = {
@@ -23,7 +29,7 @@ export default async function ProjectPage({ params }: Props) {
 
       {/* HERO */}
 
-      <section className="relative h-[75vh]">
+      <section className="relative h-[75vh] overflow-hidden">
 
         <Image
           src={project.cover}
@@ -41,7 +47,7 @@ export default async function ProjectPage({ params }: Props) {
             {project.year}
           </p>
 
-          <h1 className="mt-5 text-6xl font-black">
+          <h1 className="mt-5 text-5xl font-black md:text-7xl">
             {project.title}
           </h1>
 
@@ -49,11 +55,9 @@ export default async function ProjectPage({ params }: Props) {
 
       </section>
 
-      {/* PROJE DETAY */}
+      {/* İÇERİK */}
 
       <section className="mx-auto grid max-w-7xl gap-20 px-8 py-24 lg:grid-cols-3">
-
-        {/* SOL */}
 
         <div className="lg:col-span-2">
 
@@ -65,24 +69,24 @@ export default async function ProjectPage({ params }: Props) {
             {project.description}
           </p>
 
-          <h3 className="mt-16 mb-6 text-3xl font-bold">
+          <h3 className="mb-8 mt-16 text-3xl font-bold">
             Kullanılan Hizmetler
           </h3>
 
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div className="grid gap-4 md:grid-cols-2">
 
             {project.services.map((service) => (
 
               <div
                 key={service}
-                className="flex items-center gap-3 rounded-xl border border-slate-800 bg-slate-900 p-4"
+                className="flex items-center gap-3 rounded-2xl border border-slate-800 bg-slate-900 p-5"
               >
                 <Hammer
                   size={18}
                   className="text-orange-500"
                 />
 
-                {service}
+                <span>{service}</span>
 
               </div>
 
@@ -91,8 +95,6 @@ export default async function ProjectPage({ params }: Props) {
           </div>
 
         </div>
-
-        {/* SAĞ */}
 
         <div className="rounded-3xl border border-slate-800 bg-slate-900 p-8">
 
@@ -105,7 +107,9 @@ export default async function ProjectPage({ params }: Props) {
             <div className="flex items-center gap-4">
               <Calendar className="text-orange-500" />
               <div>
-                <p className="text-sm text-slate-500">Yıl</p>
+                <p className="text-sm text-slate-500">
+                  Yıl
+                </p>
                 <p>{project.year}</p>
               </div>
             </div>
@@ -155,7 +159,7 @@ export default async function ProjectPage({ params }: Props) {
 
               <Image
                 src={image}
-                alt={project.title}
+                alt={`${project.title} ${index + 1}`}
                 width={800}
                 height={600}
                 className="h-[260px] w-full object-cover transition duration-700 group-hover:scale-110"

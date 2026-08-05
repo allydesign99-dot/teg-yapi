@@ -1,4 +1,9 @@
-export const projects = [
+
+
+import { Project } from "@/types/project";
+
+export const projects: Project[] = [
+
   {
     id: 1,
     slug: "marmaray",
