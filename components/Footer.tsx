@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import {
   Phone,
   Mail,
@@ -20,8 +21,8 @@ export default function Footer() {
           />
 
           <p className="mt-6 leading-8 text-slate-400">
-            1998 yılından bu yana altyapı, betonarme ve endüstriyel yapı
-            projelerinde güvenilir mühendislik çözümleri sunuyoruz.
+            Altyapı, betonarme ve üstyapı uygulamalarında güvenilir mühendislik
+            çözümleri sunuyoruz.
           </p>
         </div>
 
@@ -31,18 +32,17 @@ export default function Footer() {
 
           <ul className="space-y-4 text-slate-400">
             {[
-              "Anasayfa",
-              "Hakkımızda",
-              "Projeler",
-              "Referanslar",
-              "İletişim",
+              { title: "Anasayfa", href: "/" },
+              { title: "Hakkımızda", href: "/hakkimizda" },
+              { title: "Projeler", href: "/projeler" },
+              { title: "Referanslar", href: "/referanslar" },
+              { title: "Hizmetler", href: "/hizmetler" },
             ].map((item) => (
               <li
-                key={item}
-                className="flex cursor-pointer items-center gap-2 transition hover:text-orange-400"
+                key={item.href}
+                className="transition hover:text-orange-400"
               >
-                <ChevronRight size={16} />
-                {item}
+                <Link href={item.href} className="flex items-center gap-2"><ChevronRight size={16} />{item.title}</Link>
               </li>
             ))}
           </ul>
@@ -54,17 +54,15 @@ export default function Footer() {
 
           <ul className="space-y-4 text-slate-400">
             {[
-              "Altyapı",
-              "Üstyapı",
-              "Betonarme",
-              "Endüstriyel Yapılar",
+              "Altyapı İşleri",
+              "Betonarme ve Kaba Yapı",
+              "İnce Yapı ve Çelik",
             ].map((item) => (
               <li
                 key={item}
-                className="flex items-center gap-2 transition hover:text-orange-400"
+                className="transition hover:text-orange-400"
               >
-                <ChevronRight size={16} />
-                {item}
+                <Link href="/hizmetler" className="flex items-center gap-2"><ChevronRight size={16} />{item}</Link>
               </li>
             ))}
           </ul>
@@ -91,21 +89,6 @@ export default function Footer() {
             </div>
           </div>
 
-         <div className="mt-8 flex gap-4">
-  <a
-    href="#"
-    className="rounded-full bg-slate-900 px-5 py-3 text-sm transition hover:bg-orange-500"
-  >
-    Instagram
-  </a>
-
-  <a
-    href="#"
-    className="rounded-full bg-slate-900 px-5 py-3 text-sm transition hover:bg-orange-500"
-  >
-    LinkedIn
-  </a>
-</div>
         </div>
       </div>
 

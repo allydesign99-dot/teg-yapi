@@ -13,45 +13,45 @@ interface HeroProps {
   onOpenContact?: () => void;
 }
 
-export default function Hero({ onOpenContact }: HeroProps) {
-  const slides = [
-    {
-      image: "/images/2014-MARMARAY/1.jpg",
-      title: "Marmaray Projesi",
-      location: "İstanbul",
-    },
-    {
-      image: "/images/benesta acıbadem/IMG_3713.jpg",
-      title: "Benesta Acıbadem Projesi",
-      location: "İstanbul / Üsküdar",
-    },
-    {
-      image: "/images/2018-sarıyer-kocataş/ABMI0653.JPG",
-      title: "Six Senses Kocataş Mansions",
-      location: "İstanbul / Sarıyer",
-    },
-    {
-      image: "/images/ALARKO/IMG_2831.jpg",
-      title: "Alarko Metro Depo Sahası",
-      location: "İstanbul",
-    },
-    {
-      image: "/images/2013-rings istanbul/20121211_094300.jpg",
-      title: "Rings İstanbul Konutları",
-      location: "İstanbul / Sancaktepe",
-    },
-    {
-      image: "/images/2015-madenler iş merkezi/20150603_103504.jpg",
-      title: "Madenler İş Merkezi",
-      location: "İstanbul / Ümraniye",
-    },
-    {
-      image: "/images/GÖL/WhatsApp Image 2023-03-20 at 22.45.34.jpeg",
-      title: "Göl Evleri Lüks Villaları",
-      location: "Sapanca / Sakarya",
-    },
-  ];
+const slides = [
+  {
+    image: "/images/2014-MARMARAY/1.jpg",
+    title: "Marmaray Projesi",
+    location: "İstanbul",
+  },
+  {
+    image: "/images/benesta acıbadem/IMG_3713.jpg",
+    title: "Benesta Acıbadem Projesi",
+    location: "İstanbul / Üsküdar",
+  },
+  {
+    image: "/images/2018-sarıyer-kocataş/ABMI0653.JPG",
+    title: "Six Senses Kocataş Mansions",
+    location: "İstanbul / Sarıyer",
+  },
+  {
+    image: "/images/ALARKO/IMG_2831.jpg",
+    title: "Alarko Metro Depo Sahası",
+    location: "İstanbul",
+  },
+  {
+    image: "/images/2013-rings istanbul/20121211_094300.jpg",
+    title: "Rings İstanbul Konutları",
+    location: "İstanbul / Sancaktepe",
+  },
+  {
+    image: "/images/2015-madenler iş merkezi/20150603_103504.jpg",
+    title: "Madenler İş Merkezi",
+    location: "İstanbul / Ümraniye",
+  },
+  {
+    image: "/images/GÖL/WhatsApp Image 2023-03-20 at 22.45.34.jpeg",
+    title: "Göl Evleri Lüks Villaları",
+    location: "Sapanca / Sakarya",
+  },
+];
 
+export default function Hero({ onOpenContact }: HeroProps) {
   const [currentImage, setCurrentImage] = useState(0);
 
   const nextImage = () => {
@@ -65,11 +65,34 @@ export default function Hero({ onOpenContact }: HeroProps) {
   };
 
   useEffect(() => {
-    const interval = setInterval(() => {
-      nextImage();
-    }, 4000);
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let interval: ReturnType<typeof setInterval> | undefined;
 
-    return () => clearInterval(interval);
+    const stop = () => {
+      if (!interval) return;
+      clearInterval(interval);
+      interval = undefined;
+    };
+
+    const start = () => {
+      if (reducedMotion.matches || document.hidden || interval) return;
+      interval = setInterval(() => {
+        setCurrentImage((current) => (current + 1) % slides.length);
+      }, 5000);
+    };
+
+    const handleVisibility = () => (document.hidden ? stop() : start());
+    const handleMotionPreference = () => (reducedMotion.matches ? stop() : start());
+
+    start();
+    document.addEventListener("visibilitychange", handleVisibility);
+    reducedMotion.addEventListener("change", handleMotionPreference);
+
+    return () => {
+      stop();
+      document.removeEventListener("visibilitychange", handleVisibility);
+      reducedMotion.removeEventListener("change", handleMotionPreference);
+    };
   }, []);
 
   const scrollToProjects = () => {
@@ -113,7 +136,7 @@ export default function Hero({ onOpenContact }: HeroProps) {
               <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-orange-500"></span>
             </span>
             <span className="text-xs font-bold uppercase tracking-[4px] text-orange-400">
-              1998'DEN GÜNÜMÜZE • 27 YILLIK MÜHENDİSLİK
+              1998&apos;DEN GÜNÜMÜZE • 27 YILLIK MÜHENDİSLİK
             </span>
           </div>
 
@@ -191,6 +214,8 @@ export default function Hero({ onOpenContact }: HeroProps) {
 
             {/* Sol Ok */}
             <button
+              type="button"
+              aria-label="Önceki proje"
               onClick={prevImage}
               className="absolute left-5 top-1/2 -translate-y-1/2 rounded-full border border-white/10 bg-slate-950/60 p-3 text-white backdrop-blur-md transition hover:bg-orange-500 hover:border-orange-500 cursor-pointer"
             >
@@ -199,6 +224,8 @@ export default function Hero({ onOpenContact }: HeroProps) {
 
             {/* Sağ Ok */}
             <button
+              type="button"
+              aria-label="Sonraki proje"
               onClick={nextImage}
               className="absolute right-5 top-1/2 -translate-y-1/2 rounded-full border border-white/10 bg-slate-950/60 p-3 text-white backdrop-blur-md transition hover:bg-orange-500 hover:border-orange-500 cursor-pointer"
             >
@@ -234,6 +261,9 @@ export default function Hero({ onOpenContact }: HeroProps) {
               {slides.map((_, index) => (
                 <button
                   key={index}
+                  type="button"
+                  aria-label={`${slides[index].title} projesini göster`}
+                  aria-current={currentImage === index ? "true" : undefined}
                   onClick={() => setCurrentImage(index)}
                   className={`h-2.5 rounded-full transition-all duration-300 cursor-pointer ${
                     currentImage === index

@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 
 export default function About() {
   return (
@@ -14,21 +15,21 @@ export default function About() {
           </p>
 
           <h2 className="mb-8 text-5xl font-bold text-slate-900">
-            25 Yılı Aşan
+            2015&apos;ten Bu Yana
             <br />
             Mühendislik Deneyimi
           </h2>
 
           <p className="mb-6 leading-8 text-gray-600">
-            TEG Yapı, altyapı, betonarme ve endüstriyel yapı projelerinde
-            kalite, güven ve mühendislik prensiplerini esas alarak
-            faaliyet göstermektedir.
+            TEG Yapı; çevreye duyarlı, fen ve sanat kurallarına uygun üstyapı
+            ve altyapı taahhüt hizmetleri sunar.
           </p>
 
           <p className="leading-8 text-gray-600">
-            Metro projelerinden marinalara, otellerden konut projelerine
-            kadar birçok büyük ölçekli projeyi başarıyla tamamlamıştır.
+            Metro istasyonlarından marinalara, otellerden konut projelerine
+            uzanan referans portföyünde güvenilir saha uygulamaları gerçekleştirir.
           </p>
+          <Link href="/hakkimizda" className="mt-8 inline-flex font-bold text-orange-600 transition hover:text-orange-700">TEG Yapı&apos;yı tanıyın →</Link>
         </div>
 
         <div>

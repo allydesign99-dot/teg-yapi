@@ -65,7 +65,7 @@ export default function Services() {
           {services.map((service) => (
             <div
               key={service.title}
-              className="group relative overflow-hidden rounded-3xl border border-slate-800 bg-slate-900/70 p-8 backdrop-blur transition-all duration-500 hover:-translate-y-3 hover:border-orange-500 hover:shadow-[0_20px_60px_rgba(249,115,22,0.18)]"
+              className="group relative overflow-hidden rounded-3xl border border-slate-800 bg-slate-900/70 p-8 backdrop-blur transition-all duration-500 hover:-translate-y-2 hover:border-orange-500 hover:shadow-[0_20px_60px_rgba(249,115,22,0.18)] motion-reduce:transform-none"
             >
               {/* Turuncu Çizgi */}
               <div className="absolute left-0 top-0 h-1 w-0 bg-orange-500 transition-all duration-500 group-hover:w-full" />
@@ -86,7 +86,7 @@ export default function Services() {
               </p>
 
               {/* Link */}
-              <button className="mt-8 flex items-center gap-2 font-semibold text-orange-400 transition-all duration-300 group-hover:gap-4">
+              <button type="button" className="mt-8 flex items-center gap-2 font-semibold text-orange-400 transition-all duration-300 group-hover:gap-4 motion-reduce:transition-none">
                 Detaylı İncele
                 <ArrowRight size={18} />
               </button>

@@ -8,10 +8,10 @@ import { useEffect, useState } from "react";
 
 const links = [
   { title: "Anasayfa", href: "/" },
-  { title: "Kurumsal", href: "#about" },
-  { title: "Hizmetler", href: "#services" },
-  { title: "Projeler", href: "#projects" },
-  { title: "Referanslar", href: "#references" },
+  { title: "Kurumsal", href: "/hakkimizda" },
+  { title: "Hizmetler", href: "/hizmetler" },
+  { title: "Projeler", href: "/projeler" },
+  { title: "Referanslar", href: "/referanslar" },
 ];
 
 interface NavbarProps {
