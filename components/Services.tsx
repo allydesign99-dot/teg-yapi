@@ -5,6 +5,7 @@ import {
   Construction,
   ArrowRight,
 } from "lucide-react";
+import Link from "next/link";
 
 export default function Services() {
   const services = [
@@ -35,8 +36,14 @@ export default function Services() {
   ];
 
   return (
-    <section id="services" className="bg-slate-950 py-24">
-      <div className="mx-auto max-w-7xl px-8">
+    <section id="services" className="relative isolate overflow-hidden bg-slate-950 py-24">
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 -z-20 bg-cover bg-center opacity-25"
+        style={{ backgroundImage: "url('https://images.pexels.com/photos/3525541/pexels-photo-3525541.jpeg?auto=compress&cs=tinysrgb&w=1600')" }}
+      />
+      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-b from-slate-950/95 via-slate-950/90 to-slate-950/95" />
+      <div className="relative mx-auto max-w-7xl px-8">
 
         {/* Başlık */}
         <div className="mb-16 text-center">
@@ -86,10 +93,10 @@ export default function Services() {
               </p>
 
               {/* Link */}
-              <button type="button" className="mt-8 flex items-center gap-2 font-semibold text-orange-400 transition-all duration-300 group-hover:gap-4 motion-reduce:transition-none">
+              <Link href="/hizmetler" className="mt-8 flex items-center gap-2 font-semibold text-orange-400 transition-all duration-300 group-hover:gap-4 motion-reduce:transition-none">
                 Detaylı İncele
                 <ArrowRight size={18} />
-              </button>
+              </Link>
             </div>
           ))}
 
