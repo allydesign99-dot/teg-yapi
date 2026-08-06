@@ -3,7 +3,11 @@
 import Image from "next/image";
 import { ArrowRight, Phone } from "lucide-react";
 
-export default function CTA() {
+interface CTAProps {
+  onOpenContact?: () => void;
+}
+
+export default function CTA({ onOpenContact }: CTAProps) {
   return (
     <section className="relative overflow-hidden py-32">
 
@@ -42,7 +46,10 @@ export default function CTA() {
 
         <div className="mt-14 flex flex-wrap justify-center gap-5">
 
-          <button className="flex items-center gap-2 rounded-xl bg-orange-500 px-9 py-5 font-semibold transition hover:bg-orange-600">
+          <button
+            onClick={() => onOpenContact?.()}
+            className="flex items-center gap-2 rounded-xl bg-orange-500 px-9 py-5 font-semibold text-white transition hover:bg-orange-600 cursor-pointer"
+          >
 
             Teklif Al
 
@@ -50,13 +57,16 @@ export default function CTA() {
 
           </button>
 
-          <button className="flex items-center gap-2 rounded-xl border border-white px-9 py-5 font-semibold text-white transition hover:bg-white hover:text-slate-900">
+          <a
+            href="tel:+902120000000"
+            className="flex items-center gap-2 rounded-xl border border-white px-9 py-5 font-semibold text-white transition hover:bg-white hover:text-slate-900 cursor-pointer"
+          >
 
             Bizi Arayın
 
             <Phone size={18} />
 
-          </button>
+          </a>
 
         </div>
 

@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -9,12 +10,27 @@ import {
 } from "lucide-react";
 import { projects } from "@/data/projects";
 
+const categories = [
+  "Tümü",
+  "Betonarme Yapı İşleri",
+  "Konut & Lüks Yaşam",
+  "Ticari Yapı İşleri",
+  "Restorasyon & Lüks Yapı",
+];
+
 export default function Projects() {
+  const [selectedCategory, setSelectedCategory] = useState("Tümü");
+
+  const filteredProjects =
+    selectedCategory === "Tümü"
+      ? projects
+      : projects.filter((p) => p.category === selectedCategory);
+
   return (
     <section id="projects" className="bg-slate-950 py-28">
       <div className="mx-auto max-w-7xl px-8">
         {/* Başlık */}
-        <div className="mb-20 text-center">
+        <div className="mb-12 text-center">
           <p className="text-sm font-semibold uppercase tracking-[6px] text-orange-500">
             PORTFÖY
           </p>
@@ -26,21 +42,38 @@ export default function Projects() {
             </span>
           </h2>
 
-          <p className="mx-auto mt-8 max-w-3xl leading-8 text-slate-400">
+          <p className="mx-auto mt-6 max-w-3xl leading-8 text-slate-400">
             1998 yılından bu yana ulaştırma, altyapı, betonarme ve endüstriyel
             yapı projelerinde güvenilir çözüm ortağı olarak hizmet veriyoruz.
           </p>
         </div>
 
+        {/* Kategori Filtre Butonları */}
+        <div className="mb-16 flex flex-wrap items-center justify-center gap-3">
+          {categories.map((category) => (
+            <button
+              key={category}
+              onClick={() => setSelectedCategory(category)}
+              className={`rounded-full px-6 py-3 text-sm font-semibold transition-all duration-300 cursor-pointer ${
+                selectedCategory === category
+                  ? "bg-orange-500 text-white shadow-lg shadow-orange-500/30"
+                  : "border border-slate-800 bg-slate-900 text-slate-400 hover:border-slate-700 hover:text-white"
+              }`}
+            >
+              {category}
+            </button>
+          ))}
+        </div>
+
         {/* Kartlar */}
-        <div className="grid gap-10 lg:grid-cols-3">
-          {projects.map((project) => (
+        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-3">
+          {filteredProjects.map((project) => (
             <Link
               key={project.id}
               href={`/projects/${project.slug}`}
               className="group"
             >
-              <article className="overflow-hidden rounded-3xl border border-slate-800 bg-slate-900 transition duration-500 hover:-translate-y-3 hover:border-orange-500 hover:shadow-[0_25px_70px_rgba(249,115,22,.20)]">
+              <article className="h-full flex flex-col justify-between overflow-hidden rounded-3xl border border-slate-800 bg-slate-900 transition duration-500 hover:-translate-y-3 hover:border-orange-500 hover:shadow-[0_25px_70px_rgba(249,115,22,.20)]">
                 {/* Fotoğraf */}
                 <div className="relative h-[280px] overflow-hidden">
                   <Image
@@ -70,19 +103,21 @@ export default function Projects() {
                 </div>
 
                 {/* İçerik */}
-                <div className="p-8">
-                  <h3 className="text-3xl font-bold text-white">
-                    {project.title}
-                  </h3>
+                <div className="p-8 flex flex-col justify-between flex-1">
+                  <div>
+                    <h3 className="text-2xl font-bold text-white line-clamp-1">
+                      {project.title}
+                    </h3>
 
-                  <div className="mt-3 flex items-center gap-2 text-sm text-orange-400">
-                    <Building2 size={16} />
-                    <span>{project.employer}</span>
+                    <div className="mt-3 flex items-center gap-2 text-sm text-orange-400">
+                      <Building2 size={16} />
+                      <span>{project.employer}</span>
+                    </div>
+
+                    <p className="mt-4 leading-7 text-slate-400 line-clamp-3 text-sm">
+                      {project.description}
+                    </p>
                   </div>
-
-                  <p className="mt-5 leading-8 text-slate-400">
-                    {project.description}
-                  </p>
 
                   <div className="mt-8 flex items-center justify-between border-t border-slate-800 pt-6">
                     <span className="font-semibold text-orange-400">

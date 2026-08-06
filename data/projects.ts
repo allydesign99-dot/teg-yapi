@@ -3,28 +3,18 @@
 import { Project } from "@/types/project";
 
 export const projects: Project[] = [
-
   {
     id: 1,
     slug: "marmaray",
-
     title: "Marmaray Projesi",
-
     year: "2014",
-
-    employer: "OHL",
-
+    employer: "OHL / Alsim Alarko",
     location: "İstanbul",
-
     category: "Betonarme Yapı İşleri",
-
     folder: "2014-MARMARAY",
-
     cover: "/images/2014-MARMARAY/1.jpg",
-
     description:
-      "Marmaray kapsamında gerçekleştirilen betonarme ve altyapı uygulamaları başarıyla tamamlanmıştır.",
-
+      "Dünyanın en derin batırma tüp tünel projelerinden Marmaray kapsamında gerçekleştirilen özel betonarme yapı, istasyon altyapısı ve tünel bağlantı uygulamaları mühendislik standartlarına tam uyumla başarıyla tamamlanmıştır.",
     gallery: [
       "/images/2014-MARMARAY/1.jpg",
       "/images/2014-MARMARAY/IMG_0131.JPG",
@@ -35,45 +25,206 @@ export const projects: Project[] = [
       "/images/2014-MARMARAY/IMG-20140426-00109.jpg",
       "/images/2014-MARMARAY/IMG-20140704-00604.jpg",
     ],
-
     services: [
-      "Betonarme",
-      "Perde Beton",
-      "Kalıp Sistemleri",
-      "Altyapı Uygulamaları",
+      "Betonarme İmalat",
+      "Perde Beton Uygulamaları",
+      "Endüstriyel Kalıp Sistemleri",
+      "Altyapı Entegrasyonu",
     ],
   },
-
   {
     id: 2,
-
     slug: "benesta-acibadem",
-
     title: "Benesta Acıbadem",
-
     year: "2024",
-
     employer: "ESTA Gayrimenkul",
-
-    location: "İstanbul",
-
-    category: "Betonarme Yapı İşleri",
-
-    folder: "benesta acibadem",
-
-    cover: "/images/benesta acibadem/1.jpg",
-
+    location: "İstanbul / Üsküdar",
+    category: "Konut & Lüks Yaşam",
+    folder: "benesta acıbadem",
+    cover: "/images/benesta acıbadem/IMG_3713.jpg",
     description:
-      "Benesta Acıbadem projesi kapsamında betonarme yapı imalatları gerçekleştirilmiştir.",
-
+      "Anadolu Yakası'nın en prestijli konut ve karma yaşam projelerinden Benesta Acıbadem kapsamında yüksek katlı blokların betonarme karkas imalatları ve radye temel yapı işleri tamamlanmıştır.",
     gallery: [
-      "/images/benesta acibadem/1.jpg",
+      "/images/benesta acıbadem/IMG_3713.jpg",
+      "/images/benesta acıbadem/IMG_3881.jpg",
+      "/images/benesta acıbadem/IMG_3886.jpg",
+      "/images/benesta acıbadem/IMG_3893.jpg",
+      "/images/benesta acıbadem/IMG_3914.jpg",
+      "/images/benesta acıbadem/IMG_3920.jpg",
+      "/images/benesta acıbadem/IMG_3934.jpg",
+      "/images/benesta acıbadem/IMG_4206.jpg",
+      "/images/benesta acıbadem/Untitled-2.jpg",
     ],
-
     services: [
-      "Betonarme",
-      "Kalıp",
-      "Taşıyıcı Sistem",
+      "Yüksek Katlı Betonarme",
+      "Kalıp & Donatı İmalatı",
+      "Taşıyıcı Sistem Mühendisliği",
+    ],
+  },
+  {
+    id: 3,
+    slug: "six-senses-kocatas-mansions",
+    title: "Six Senses Kocataş Mansions",
+    year: "2018",
+    employer: "Sarıyer Kocataş",
+    location: "İstanbul / Sarıyer",
+    category: "Restorasyon & Lüks Yapı",
+    folder: "2018-sarıyer-kocataş",
+    cover: "/images/2018-sarıyer-kocataş/ABMI0653.JPG",
+    description:
+      "Boğaz kıyısında yer alan tarihi Kocataş Yalıları'nın lüks otel kompleksine dönüştürülmesi projesinde tarihi dokuyu koruyan hassas betonarme ve güçlendirme imalatları gerçekleştirilmiştir.",
+    gallery: [
+      "/images/2018-sarıyer-kocataş/ABMI0653.JPG",
+      "/images/2018-sarıyer-kocataş/BIYN8299.JPG",
+      "/images/2018-sarıyer-kocataş/BKXK6893.JPG",
+      "/images/2018-sarıyer-kocataş/GGVF7135.JPG",
+      "/images/2018-sarıyer-kocataş/HCAF1266.JPG",
+      "/images/2018-sarıyer-kocataş/HNNL2440.JPG",
+    ],
+    services: [
+      "Tarihi Doku Güçlendirme",
+      "Özel Betonarme Yapı",
+      "İnce Mühendislik İmalatları",
+    ],
+  },
+  {
+    id: 4,
+    slug: "alarko-metro-depo-istasyon",
+    title: "Alarko Depo Sahası & İstasyon Yapıları",
+    year: "2019",
+    employer: "Alsim Alarko",
+    location: "İstanbul",
+    category: "Betonarme Yapı İşleri",
+    folder: "ALARKO",
+    cover: "/images/ALARKO/IMG_2831.jpg",
+    description:
+      "Raylı sistemler depo sahaları, Tekstilkent ve Yeni Mahalle istasyon binalarının ağır betonarme imalatları, istinat duvarları ve saha betonları başarıyla inşa edilmiştir.",
+    gallery: [
+      "/images/ALARKO/IMG_2831.jpg",
+      "/images/ALARKO/IMG_2244.jpg",
+      "/images/ALARKO/IMG_2618.jpg",
+      "/images/ALARKO/IMG_2968.jpg",
+      "/images/ALARKO/IMG_3186.jpg",
+      "/images/ALARKO/IMG_3188.jpg",
+      "/images/ALARKO/IMG_3237.jpg",
+      "/images/ALARKO/IMG_3524.jpg",
+      "/images/ALARKO/IMG_7371.jpg",
+      "/images/ALARKO/IMG_7470.jpg",
+      "/images/ALARKO/TEKSTİLKENT 6.jpeg",
+      "/images/ALARKO/YENİ MAHALLE 4.jpeg",
+    ],
+    services: [
+      "Ağır Betonarme İmalatı",
+      "İstasyon Yapıları",
+      "Saha Betonları & İstinat Perdesi",
+    ],
+  },
+  {
+    id: 5,
+    slug: "rings-istanbul",
+    title: "Rings İstanbul Projesi",
+    year: "2013",
+    employer: "Selin Yapı / Alsim Alarko",
+    location: "İstanbul / Sancaktepe",
+    category: "Konut & Lüks Yaşam",
+    folder: "2013-rings istanbul",
+    cover: "/images/2013-rings istanbul/20121211_094300.jpg",
+    description:
+      "Geniş peyzaj ve sosyal yaşam alanlarına sahip Rings İstanbul toplu konut projesinde blokların tünel kalıp ve klasik betonarme imalat süreçleri başarıyla yürütülmüştür.",
+    gallery: [
+      "/images/2013-rings istanbul/20121211_094300.jpg",
+      "/images/2013-rings istanbul/05032012970.jpg",
+      "/images/2013-rings istanbul/170720121416.jpg",
+      "/images/2013-rings istanbul/20121227_153458.jpg",
+      "/images/2013-rings istanbul/20130126_093956.jpg",
+      "/images/2013-rings istanbul/20130227_084145.jpg",
+      "/images/2013-rings istanbul/30122011844.jpg",
+    ],
+    services: [
+      "Toplu Konut Betonarmesi",
+      "Perde Beton & Döşeme Sistemleri",
+      "Saha Yapı İşleri",
+    ],
+  },
+  {
+    id: 6,
+    slug: "madenler-is-merkezi",
+    title: "Madenler İş Merkezi Projesi",
+    year: "2015",
+    employer: "DKY İnşaat",
+    location: "İstanbul / Ümraniye",
+    category: "Ticari Yapı İşleri",
+    folder: "2015-madenler iş merkezi",
+    cover: "/images/2015-madenler iş merkezi/20150603_103504.jpg",
+    description:
+      "Ümraniye Madenler mevkiinde yükselen ticari iş merkezi projesinin geniş açıklıklı kolon-kiriş sistemleri ve karkas betonarme uygulamaları tamamlanmıştır.",
+    gallery: [
+      "/images/2015-madenler iş merkezi/20150603_103504.jpg",
+      "/images/2015-madenler iş merkezi/MADENLER İŞ MERKEZİ (165).JPG",
+      "/images/2015-madenler iş merkezi/MADENLER İŞ MERKEZİ (298).JPG",
+      "/images/2015-madenler iş merkezi/MADENLER İŞ MERKEZİ (506).JPG",
+      "/images/2015-madenler iş merkezi/MADENLER İŞ MERKEZİ (53).JPG",
+      "/images/2015-madenler iş merkezi/MADENLER İŞ MERKEZİ (77).JPG",
+    ],
+    services: [
+      "Ticari Yapı Karkası",
+      "Kalıp & İskele Sistemleri",
+      "Beton İmalat Yönetimi",
+    ],
+  },
+  {
+    id: 7,
+    slug: "dky-otomotiv-plaza",
+    title: "DKY Otomotiv Plaza Projesi",
+    year: "2017",
+    employer: "DKY Otomotiv",
+    location: "İstanbul",
+    category: "Ticari Yapı İşleri",
+    folder: "2017-dky otomotiv",
+    cover: "/images/2017-dky otomotiv/20150730_100221.jpg",
+    description:
+      "Otomotiv satış plaza ve servis alanlarını içeren yüksek kapasiteli ticari yapının ağır betonarme dökümleri ve statik imalatları kaliteden ödün vermeden teslim edilmiştir.",
+    gallery: [
+      "/images/2017-dky otomotiv/20150730_100221.jpg",
+      "/images/2017-dky otomotiv/20151216_153849.jpg",
+      "/images/2017-dky otomotiv/20160102_093534.jpg",
+      "/images/2017-dky otomotiv/20160122_110705.jpg",
+      "/images/2017-dky otomotiv/20160122_112017.jpg",
+      "/images/2017-dky otomotiv/20160224_182105.jpg",
+      "/images/2017-dky otomotiv/IMG-20150720-WA0007.jpg",
+    ],
+    services: [
+      "Plaza & Servis Kompleksi",
+      "Statik Taşıyıcı Sistem",
+      "Endüstriyel Zemin Betonları",
+    ],
+  },
+  {
+    id: 8,
+    slug: "gol-evleri-villa-projesi",
+    title: "Göl Evleri Lüks Villa Kompleksi",
+    year: "2023",
+    employer: "Özel Yatırımcı",
+    location: "İstanbul / Sapanca",
+    category: "Konut & Lüks Yaşam",
+    folder: "GÖL",
+    cover: "/images/GÖL/WhatsApp Image 2023-03-20 at 22.45.34.jpeg",
+    description:
+      "Doğa ile iç içe konumlanan lüks villalar grubunun özel mimari betonarme taşıyıcı sistemleri, istinat yapıları ve havuz betonarme imalatları özenle tamamlanmıştır.",
+    gallery: [
+      "/images/GÖL/WhatsApp Image 2023-03-20 at 22.45.34.jpeg",
+      "/images/GÖL/WhatsApp Image 2023-03-20 at 22.31.29.jpeg",
+      "/images/GÖL/WhatsApp Image 2023-03-20 at 22.41.04 (1).jpeg",
+      "/images/GÖL/WhatsApp Image 2023-03-20 at 22.41.05 (1).jpeg",
+      "/images/GÖL/WhatsApp Image 2023-03-20 at 22.41.51.jpeg",
+      "/images/GÖL/WhatsApp Image 2023-03-20 at 22.43.11.jpeg",
+      "/images/GÖL/WhatsApp Image 2023-03-20 at 22.43.12 (1).jpeg",
+      "/images/GÖL/WhatsApp Image 2023-03-20 at 22.45.35 (1).jpeg",
+    ],
+    services: [
+      "Villa Betonarmesi",
+      "Havuz & İstinat Sistemleri",
+      "Özel Mimari İmalat",
     ],
   },
 ];

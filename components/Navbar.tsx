@@ -14,7 +14,11 @@ const links = [
   { title: "Referanslar", href: "#references" },
 ];
 
-export default function Navbar() {
+interface NavbarProps {
+  onOpenContact?: () => void;
+}
+
+export default function Navbar({ onOpenContact }: NavbarProps) {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -71,12 +75,12 @@ export default function Navbar() {
               </Link>
             ))}
 
-            <Link
-              href="#contact"
-              className="rounded-xl bg-orange-500 px-6 py-3 font-semibold transition hover:bg-orange-600"
+            <button
+              onClick={() => onOpenContact?.()}
+              className="rounded-xl bg-orange-500 px-6 py-3 font-semibold text-white transition hover:bg-orange-600 cursor-pointer"
             >
               Teklif Al
-            </Link>
+            </button>
           </nav>
 
           {/* Mobile Button */}
@@ -112,13 +116,15 @@ export default function Navbar() {
                 </Link>
               ))}
 
-              <Link
-                href="#contact"
-                onClick={() => setOpen(false)}
-                className="mt-12 rounded-xl bg-orange-500 py-5 text-center text-xl font-bold text-white"
+              <button
+                onClick={() => {
+                  setOpen(false);
+                  onOpenContact?.();
+                }}
+                className="mt-12 rounded-xl bg-orange-500 py-5 text-center text-xl font-bold text-white cursor-pointer"
               >
                 Teklif Al
-              </Link>
+              </button>
 
             </div>
           </motion.div>

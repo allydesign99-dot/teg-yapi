@@ -12,10 +12,11 @@ export default function Footer() {
         {/* Logo */}
         <div>
           <Image
-            src="/logo-white.png"
+            src="/logos/teg-logo-beyaz.png"
             alt="TEG Yapı"
             width={180}
-            height={70}
+            height={60}
+            className="h-14 w-auto"
           />
 
           <p className="mt-6 leading-8 text-slate-400">

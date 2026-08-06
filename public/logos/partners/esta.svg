@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 60" fill="none">
+  <rect x="10" y="15" width="28" height="30" rx="4" fill="#E30613"/>
+  <path d="M16 21H30V25H21V28H28V32H21V35H30V39H16V21Z" fill="#FFFFFF"/>
+  <text x="48" y="36" font-family="Arial, sans-serif" font-weight="900" font-size="16" fill="#FFFFFF" letter-spacing="1">ESTA İNŞAAT</text>
+</svg>
