@@ -1,0 +1,16 @@
+export const references = [
+  { year: "2023", title: "Luna Bodrum Şantiyesi", work: "Altyapı İşleri", employer: "Minimal Proje Geliştirme ve İnşaat AŞ." },
+  { year: "2022", title: "Kabataş-Mahmutbey Metrosu - Yıldız ve Fulya İstasyonları", work: "Altyapı İşleri", employer: "Alsim Alarko" },
+  { year: "2021-22", title: "Kabataş-Mahmutbey Metrosu Depo Sahası", work: "Altyapı İşleri", employer: "Alsim Alarko" },
+  { year: "2022", title: "Helis Göl Evleri - Milas / Muğla", work: "Altyapı ve sert peyzaj işleri", employer: "Eksen Mimarlık" },
+  { year: "2021-22", title: "Kaynarca-Pendik-Tuzla Metrosu", work: "Altyapı deplase işleri", employer: "Alarko-Cengiz Ortaklığı" },
+  { year: "2020", title: "Benesta Dolapdere Konut", work: "Altyapı İşleri", employer: "Esta Gayrimenkul" },
+  { year: "2019", title: "Kıyı İstanbul Marina - Büyükçekmece", work: "Altyapı İşleri", employer: "Yeditepe Marina" },
+  { year: "2019", title: "Atatürk Kültür Merkezi", work: "Altyapı İşleri", employer: "Sembol-Yeni Yapı Ortaklığı" },
+  { year: "2018", title: "Sarıyer Kocataş Otel Projesi", work: "Altyapı İşleri", employer: "Siska İnşaat" },
+  { year: "2018", title: "İBB Bağcılar Yeraltı Otoparkı", work: "Betonarme yapı işleri", employer: "Sega İnşaat" },
+  { year: "2017-18", title: "Benesta Acıbadem Konut Projesi", work: "Altyapı ve betonarme yapı işleri", employer: "Esta Gayrimenkul & A Yapı Ortaklığı" },
+  { year: "2015", title: "Arkas Lojistik Gebze Yerleşkesi", work: "Betonarme yapı işleri", employer: "Arkas Lojistik" },
+  { year: "2014-15", title: "Marmaray Projesi", work: "Betonarme yapı işleri", employer: "OHL" },
+  { year: "2014-15", title: "Rings İstanbul Konut Projesi", work: "Altyapı İşleri", employer: "Selin Yapı" },
+];

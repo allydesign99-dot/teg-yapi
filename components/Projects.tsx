@@ -43,8 +43,8 @@ export default function Projects() {
           </h2>
 
           <p className="mx-auto mt-6 max-w-3xl leading-8 text-slate-400">
-            1998 yılından bu yana ulaştırma, altyapı, betonarme ve endüstriyel
-            yapı projelerinde güvenilir çözüm ortağı olarak hizmet veriyoruz.
+            Altyapı, betonarme ve üstyapı uygulamalarında yer aldığımız seçili
+            projeleri inceleyin.
           </p>
         </div>
 
