@@ -35,7 +35,7 @@ export default function Partners() {
           </h2>
 
           <p className="mx-auto mt-6 max-w-3xl leading-8 text-slate-400">
-            Yıllar boyunca Türkiye'nin ve dünyanın önde gelen lider inşaat ve altyapı
+            Yıllar boyunca Türkiye&apos;nin ve dünyanın önde gelen lider inşaat ve altyapı
             firmalarıyla birçok başarılı projeye imza attık.
           </p>
         </div>
