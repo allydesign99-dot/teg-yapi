@@ -19,9 +19,15 @@ export default function Partners() {
   return (
     <section
       id="references"
-      className="overflow-hidden bg-slate-950 py-24"
+      className="relative isolate overflow-hidden bg-slate-950 py-24"
     >
-      <div className="mx-auto max-w-7xl px-8">
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 -z-20 bg-cover bg-center opacity-20"
+        style={{ backgroundImage: "url('https://images.pexels.com/photos/35155685/pexels-photo-35155685/free-photo-of-santiyede-modern-celik-iskele.jpeg?auto=compress&cs=tinysrgb&w=1600')" }}
+      />
+      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-slate-950/90" />
+      <div className="relative mx-auto max-w-7xl px-8">
         <div className="mb-16 text-center">
           <p className="text-sm font-semibold uppercase tracking-[6px] text-orange-500">
             İŞ ORTAKLARIMIZ
